@@ -3,7 +3,7 @@
 [![npm version][npm-version-src]][npm-version-href]
 [![npm downloads][npm-downloads-src]][npm-downloads-href]
 [![License: MIT][license-src]][license-href]
-[![Code Style: Prettier][prettier-src]][prettier-href]
+[![Code Style: oxfmt][oxfmt-src]][oxfmt-href]
 
 > **Community-maintained Express middleware for serving OpenAPI/Swagger documentation using ReDoc.**
 
@@ -223,5 +223,5 @@ Distributed under the MIT License. See `LICENSE` for more information.
 [npm-downloads-href]: https://npmjs.com/package/redoc-express-maintained
 [license-src]: https://img.shields.io/badge/license-MIT-blue?style=flat-square
 [license-href]: LICENSE
-[prettier-src]: https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square
-[prettier-href]: https://github.com/prettier/prettier
+[oxfmt-src]: https://img.shields.io/badge/code_style-oxfmt-ff69b4.svg?style=flat-square
+[oxfmt-href]: https://oxc.rs/docs/guide/usage/formatter
