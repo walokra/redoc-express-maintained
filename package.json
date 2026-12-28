@@ -23,7 +23,7 @@
     "lint:fix": "eslint . --fix",
     "test": "jest",
     "build": "tsc",
-    "prepublishOnly": "npm run build",
+    "prepublishOnly": "pnpm run build",
     "format:check": "prettier --check \"**/*.ts\""
   },
   "files": [

@@ -20,6 +20,10 @@ jobs:
         with:
           node-version: '26'
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
       - name: Get current ReDoc version
         id: current
         run: |
