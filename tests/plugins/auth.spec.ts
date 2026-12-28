@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { describe, expect, it, vi } from 'vitest';
 import { authPlugin } from '../../src/plugins/auth';
 
 // Mock Express Request, Response, and NextFunction
@@ -27,17 +28,17 @@ const createMockResponse = (): Partial<Response> & {
     body: ''
   };
 
-  res.status = jest.fn((code: number) => {
+  res.status = vi.fn((code: number) => {
     res.statusCode = code;
     return res as Response;
   }) as Response['status'];
 
-  res.send = jest.fn((data: unknown) => {
+  res.send = vi.fn((data: unknown) => {
     res.body = typeof data === 'string' ? data : JSON.stringify(data);
     return res as Response;
   }) as Response['send'];
 
-  res.setHeader = jest.fn((name: string, value: string | number | string[]) => {
+  res.setHeader = vi.fn((name: string, value: string | number | string[]) => {
     res.headers = res.headers || {};
     res.headers[name] = String(value);
     return res as Response;
@@ -46,8 +47,7 @@ const createMockResponse = (): Partial<Response> & {
   return res;
 };
 
-const createMockNext = (): jest.Mock<NextFunction> =>
-  jest.fn() as jest.Mock<NextFunction>;
+const createMockNext = (): NextFunction => vi.fn();
 
 describe('Auth Plugin', () => {
   describe('Plugin Configuration', () => {
@@ -272,7 +272,7 @@ describe('Auth Plugin', () => {
 
   describe('Custom Authentication', () => {
     it('should allow valid custom authentication (sync)', async () => {
-      const customAuth = jest.fn((req: Request) => {
+      const customAuth = vi.fn((req: Request) => {
         const apiKey = req.headers['x-api-key'];
         return apiKey === 'valid-api-key';
       });
@@ -302,7 +302,7 @@ describe('Auth Plugin', () => {
     });
 
     it('should reject invalid custom authentication (sync)', async () => {
-      const customAuth = jest.fn((req: Request) => {
+      const customAuth = vi.fn((req: Request) => {
         const apiKey = req.headers['x-api-key'];
         return apiKey === 'valid-api-key';
       });
@@ -334,7 +334,7 @@ describe('Auth Plugin', () => {
     });
 
     it('should allow valid custom authentication (async)', async () => {
-      const customAuth = jest.fn(async (req: Request) => {
+      const customAuth = vi.fn(async (req: Request) => {
         // Simulate async operation (e.g., database lookup)
         await new Promise<void>((resolve) => {
           setTimeout(resolve, 5);
@@ -367,7 +367,7 @@ describe('Auth Plugin', () => {
     });
 
     it('should reject invalid custom authentication (async)', async () => {
-      const customAuth = jest.fn(async (req: Request) => {
+      const customAuth = vi.fn(async (req: Request) => {
         // Simulate async operation
         await new Promise<void>((resolve) => {
           setTimeout(resolve, 5);
@@ -398,7 +398,7 @@ describe('Auth Plugin', () => {
     });
 
     it('should handle custom auth errors gracefully', async () => {
-      const customAuth = jest.fn(async () => {
+      const customAuth = vi.fn(async () => {
         throw new Error('Database connection failed');
       });
 
@@ -425,7 +425,7 @@ describe('Auth Plugin', () => {
 
     it('should support JWT validation in custom auth', async () => {
       // Mock JWT validation
-      const customAuth = jest.fn(async (req: Request) => {
+      const customAuth = vi.fn(async (req: Request) => {
         const token = req.headers.authorization?.replace('Bearer ', '');
         if (!token) return false;
 
@@ -459,7 +459,7 @@ describe('Auth Plugin', () => {
 
     it('should support IP whitelist in custom auth', async () => {
       const allowedIPs = ['192.168.1.100', '10.0.0.5'];
-      const customAuth = jest.fn((req: Request) => {
+      const customAuth = vi.fn((req: Request) => {
         const clientIP = (req as { ip?: string }).ip;
         return clientIP ? allowedIPs.includes(clientIP) : false;
       });

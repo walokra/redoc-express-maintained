@@ -8,7 +8,7 @@ node_modules
 
 # Tests
 tests
-jest.config.js
+vitest.config.mts
 
 # Configuration files
 .eslintrc.js

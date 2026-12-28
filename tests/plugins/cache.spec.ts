@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { cachePlugin } from '../../src/plugins/cache';
 
 describe('Cache Plugin', () => {

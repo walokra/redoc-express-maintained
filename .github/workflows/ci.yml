@@ -41,6 +41,9 @@ jobs:
       - name: Check formatting
         run: pnpm run format:check
 
+      - name: Type check
+        run: pnpm run typecheck
+
       - name: Test
         run: pnpm test
 

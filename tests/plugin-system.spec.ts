@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { createPlugin } from '../src/plugin-system';
 
 describe('Plugin System', () => {

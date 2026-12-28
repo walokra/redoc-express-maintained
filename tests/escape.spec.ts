@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { escapeJsString, escapeScriptTagContent } from '../src/escape';
 
 describe('escape', () => {

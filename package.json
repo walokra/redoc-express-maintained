@@ -21,7 +21,9 @@
     "format": "oxfmt --write \"src/**/*.ts\" \"tests/**/*.ts\"",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
-    "test": "jest",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.test.json",
     "build": "tsc",
     "prepublishOnly": "pnpm run build",
     "format:check": "oxfmt --check \"src/**/*.ts\" \"tests/**/*.ts\""
@@ -50,18 +52,13 @@
   "homepage": "https://github.com/Moltivie/redoc-express-maintained#readme",
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.6",
-    "jest": "^30.5.2",
     "oxfmt": "^0.85.0",
     "oxlint": "~1.99.0",
-    "ts-jest": "^29.4.15",
-    "typescript": "^5.0.4"
+    "typescript": "^5.0.4",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "xss": "^1.0.17"
-  },
-  "overrides": {
-    "brace-expansion": "^5.0.8"
   }
 }

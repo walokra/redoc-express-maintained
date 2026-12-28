@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { describe, expect, it, vi } from 'vitest';
 import { Metric, metricsPlugin } from '../../src/plugins/metrics';
 
 // Mock Express Request, Response, and NextFunction
@@ -30,25 +31,24 @@ const createMockResponse = (): Partial<Response> & {
     finishCallback: undefined
   };
 
-  res.on = jest.fn((event: string, callback: () => void) => {
+  res.on = vi.fn((event: string, callback: () => void) => {
     if (event === 'finish') {
       res.finishCallback = callback;
     }
     return res as Response;
   }) as Response['on'];
 
-  res.status = jest.fn((code: number) => {
+  res.status = vi.fn((code: number) => {
     res.statusCode = code;
     return res as Response;
   }) as Response['status'];
 
-  res.send = jest.fn(() => res as Response) as Response['send'];
+  res.send = vi.fn(() => res as Response) as Response['send'];
 
   return res;
 };
 
-const createMockNext = (): jest.Mock<NextFunction> =>
-  jest.fn() as jest.Mock<NextFunction>;
+const createMockNext = (): NextFunction => vi.fn();
 
 describe('Metrics Plugin', () => {
   describe('Plugin Configuration', () => {
@@ -449,7 +449,7 @@ describe('Metrics Plugin', () => {
 
   describe('Custom Metric Handler', () => {
     it('should call custom metric handler when provided', async () => {
-      const onMetric = jest.fn();
+      const onMetric = vi.fn();
       const plugin = metricsPlugin({
         enabled: true,
         onMetric
@@ -485,7 +485,7 @@ describe('Metrics Plugin', () => {
     });
 
     it('should call custom handler for each request', async () => {
-      const onMetric = jest.fn();
+      const onMetric = vi.fn();
       const plugin = metricsPlugin({
         enabled: true,
         onMetric
@@ -521,7 +521,7 @@ describe('Metrics Plugin', () => {
 
   describe('Console Logging', () => {
     it('should call onMetric callback when logging is enabled', async () => {
-      const onMetricSpy = jest.fn();
+      const onMetricSpy = vi.fn();
       const plugin = metricsPlugin({
         enabled: true,
         logToConsole: true,
@@ -550,7 +550,7 @@ describe('Metrics Plugin', () => {
     });
 
     it('should not log to console when disabled', async () => {
-      const onMetricSpy = jest.fn();
+      const onMetricSpy = vi.fn();
       const plugin = metricsPlugin({
         enabled: true,
         logToConsole: false,

@@ -1,3 +1,4 @@
+import { expect, test } from 'vitest';
 import { redocHtml, REDOC_VERSION } from '../src/redoc-html-template';
 
 test('should return redocHtml Template', async () => {
