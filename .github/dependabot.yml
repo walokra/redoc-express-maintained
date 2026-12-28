@@ -15,13 +15,6 @@ updates:
     commit-message:
       prefix: chore
       include: scope
-    ignore:
-      # tsconfig.json targets `es5`, which TypeScript 7 no longer supports.
-      # Revisit when the build target is raised; minor and patch bumps still
-      # come through.
-      - dependency-name: typescript
-        update-types:
-          - version-update:semver-major
     groups:
       dev-tooling:
         dependency-type: development

@@ -38,6 +38,8 @@ The inline module script carries the configured `nonce`; this authorizes that sc
 
 ## Installation
 
+Requires Node.js 22 or later.
+
 ```bash
 npm install redoc-express-maintained
 ```
@@ -209,7 +211,7 @@ Contributions are welcome! Bug reports and feature requests go in [Issues](https
 2. Create your feature branch from `dev` (`git checkout -b feature/amazing-feature dev`)
 3. Commit your changes (`git commit -m 'feat: add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request against `dev` — CI runs lint, tests and build on Node 20, 22 and 24
+5. Open a Pull Request against `dev` — CI runs lint, tests and build on Node 22, 24 and 26
 
 ## License
 
